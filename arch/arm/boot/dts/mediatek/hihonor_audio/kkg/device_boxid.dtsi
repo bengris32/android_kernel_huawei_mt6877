@@ -1,0 +1,48 @@
+/* Box ID END */
+&pio {
+	speaker_box_up_on: speaker_box_up_on {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO117__FUNC_GPIO117>;
+			slew-rate = <0>;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+		};
+	};
+	speaker_box_up_off: speaker_box_up_off {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO117__FUNC_GPIO117>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+	speaker_box_down_on: speaker_box_down_on {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO119__FUNC_GPIO119>;
+			slew-rate = <0>;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+		};
+	};
+	speaker_box_down_off: speaker_box_down_off {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO119__FUNC_GPIO119>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+};
+
+&deviceboxID {
+	compatible = "huawei,deviceboxID";
+	pinctrl-names = "default", "idle";
+	pinctrl-0 = <&speaker_box_up_on &speaker_box_down_on>;
+	pinctrl-1 = <&speaker_box_up_off &speaker_box_down_off>;
+	check_mode = "gpio";
+	box_num = <2>;
+	enable_boxID = <1 1 0 0>;
+	gpio_num = <1 1 0 0>;
+	gpio_speakerID = <&pio 117 0>;
+	gpio_receiverID = <&pio 119 0>;
+	speaker_map = <6 1>;
+	receiver_map = <6 1>;
+	status = "ok";
+};
+/* Box ID END */

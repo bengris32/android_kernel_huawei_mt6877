@@ -1,0 +1,12 @@
+/*
+ * if you need to close the det_en function, you must import the dtsi.
+ * eg：
+ * add |#include "../hihonor_mt6358_vmch_reused.dtsi"| in your dtsi file
+ *
+ * The det_en function of mt6358_vmch is enabled by default.
+ * When the SD card driver is turned off,
+ * the det_en function of vmch will also be turned off.
+ */
+&msdc1 {
+	status = "disable";
+};

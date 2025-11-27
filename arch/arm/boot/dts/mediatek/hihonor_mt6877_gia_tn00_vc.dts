@@ -1,0 +1,23 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#ifndef CONFIG_FPGA_EARLY_PORTING
+#include <dt-bindings/pinctrl/mt6877-pinfunc.h>
+#endif
+#include "mediatek/hihonor_mt6877_gia_tn00_vc/hihonor.dtsi"
+
+&rootparam {
+	mtk,boardid = <4 0 9 9>;
+	mtk,board_name = "GIA_TN00_VC";
+	mtk,product_name = "GIA-TN00";
+	hardware_version = "HN1GIAM";
+};
+
+&antenna_board_match {
+	antenna_board_match_range = <720 825>;
+};
+
+#include <hihonor_mt6877_gia/cust.dtsi>
+
+/*End of this file, DO NOT ADD ANYTHING HERE*/

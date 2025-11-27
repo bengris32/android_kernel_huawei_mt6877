@@ -1,0 +1,6 @@
+#include "../honor_mt6833_camera_tfyv4.dtsi"
+
+&product_name_camera {
+	product-name = "TiffanyLite";
+	cam-isp-dsm-enabled = <1>;
+};

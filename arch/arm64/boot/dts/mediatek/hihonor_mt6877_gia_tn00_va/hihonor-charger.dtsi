@@ -1,0 +1,6 @@
+
+#include "../hihonor_charger/mt6877_gia_honor_charger.dtsi"
+
+&charger {
+	bc12_charger = <0>; /* mt6360 do bc12 */
+};

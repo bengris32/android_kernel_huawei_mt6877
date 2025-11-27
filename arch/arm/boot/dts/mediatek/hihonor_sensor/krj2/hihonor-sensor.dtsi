@@ -1,0 +1,38 @@
+&huawei_sensor_info {
+        compatible = "huawei,huawei_sensor_info";
+        product_number = <18>;
+        status = "okay";
+        mc34x9_direction = <0>;
+        stk8321_direction = <0>;
+        lis2doc_direction = <0>;
+};
+&ak8789_hall {
+        compatible = "honor,hall_sensor,ak8789";
+        status = "ok";
+        honor,hall_0{
+                honor,single-s-pole = <&pio 11 0x00>;
+                honor,single-n-pole = <&pio 17 0x00>;
+                honor,id = <0>;
+                honor,type = <0x03>;
+                honor,wakeup-flag = <0x4000>; // IRQF_NO_SUSPEND
+                honor,hw-wakeup-support = <0x03>;
+                honor,default-state = "on";
+                honor,x-coordinate = <0>;
+                honor,y-coordinate = <0>;
+                honor,int-delay-time = <100>;
+        };
+        honor,hall_1{
+                honor,single-n-pole = <&pio 0 0x00>;
+                honor,single-s-pole = <&pio 7 0x00>;
+                honor,id = <1>;
+                honor,type = <0x03>;
+                honor,wakeup-flag = <0x4000>; // IRQF_NO_SUSPEND
+                honor,hw-wakeup-support = <0x03>;
+                honor,default-state = "on";
+                honor,x-coordinate = <0>;
+                honor,y-coordinate = <0>;
+                honor,int-delay-time = <100>;
+        };
+
+};
+

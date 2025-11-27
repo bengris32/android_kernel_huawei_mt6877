@@ -1,0 +1,10 @@
+&huawei_wifi_info {
+        compatible = "huawei,huawei_wifi_info";
+        status = "okay";
+        ini_type = "KKG";
+        wifi_chiptype = "WIFI_MTK_6635X";
+        power_limit = "KKG";
+        antenna_types = "KKG";
+        wifi_cfg_type = "KKG_";
+        siso_support = "yes";
+};

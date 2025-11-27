@@ -1,0 +1,640 @@
+/*
+ * Copyright (c) 2019 MediaTek Inc.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&product_name_camera {
+	product-name = "Andy";
+	cam-isp-dsm-enabled = <1>;
+};
+
+/* CAMERA GPIO standardization */
+&pio {
+	/* main */
+	camera0_rst_low: camera0_rst_output_low@gpio101 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO101__FUNC_GPIO101>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera0_rst_high: camera0_rst_output_high@gpio101 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO101__FUNC_GPIO101>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	camera0_vcamd_en_off: camera0_vcamd_en_output_low@gpio178 { // dvdd 1.2v
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO178__FUNC_GPIO178>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera0_vcamd_en_on: camera0_vcamd_en_output_high@gpio178 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO178__FUNC_GPIO178>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	camera0_vcamd_sel_off: camera0_vcamd_sel_output_low@gpio19 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO19__FUNC_GPIO19>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera0_vcamd_sel_on: camera0_vcamd_sel_output_high@gpio19 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO19__FUNC_GPIO19>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+
+	camera0_mclk_2mA: camera0_mclk_2mA@gpio99 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO99__FUNC_CMMCLK0>;
+			drive-strength = <MTK_DRIVE_2mA>;
+		};
+	};
+	camera0_mclk_4mA: camera0_mclk_4mA@gpio99 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO99__FUNC_CMMCLK0>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+	camera0_mclk_6mA: camera0_mclk_6mA@gpio99 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO99__FUNC_CMMCLK0>;
+			drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+	camera0_mclk_8mA: camera0_mclk_8mA@gpio99 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO99__FUNC_CMMCLK0>;
+			drive-strength = <MTK_DRIVE_8mA>;
+		};
+	};
+	camera0_mclk_off: camera0_mclk_gpio_mode@gpio99 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO99__FUNC_GPIO99>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+
+	/* front */
+	camera1_rst_low: camera1_rst_output_low@gpio98 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO98__FUNC_GPIO98>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera1_rst_high: camera1_rst_output_high@gpio98 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO98__FUNC_GPIO98>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	camera1_vcamd_en_off: camera1_vcamd_en_output_low@gpio178 { // dvdd 1.2v
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO178__FUNC_GPIO178>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera1_vcamd_en_on: camera1_vcamd_en_output_high@gpio178 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO178__FUNC_GPIO178>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	camera1_vcamd_sel_off: camera1_vcamd_sel_output_low@gpio19 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO19__FUNC_GPIO19>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera1_vcamd_sel_on: camera1_vcamd_sel_output_high@gpio19 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO19__FUNC_GPIO19>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+	camera1_mclk_2mA: camera1_mclk_2mA@gpio111 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO111__FUNC_CMMCLK3>;
+			drive-strength = <MTK_DRIVE_2mA>;
+		};
+	};
+	camera1_mclk_4mA: camera1_mclk_4mA@gpio111 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO111__FUNC_CMMCLK3>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+	camera1_mclk_6mA: camera1_mclk_6mA@gpio111 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO111__FUNC_CMMCLK3>;
+			drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+	camera1_mclk_8mA: camera1_mclk_8mA@gpio111 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO111__FUNC_CMMCLK3>;
+			drive-strength = <MTK_DRIVE_8mA>;
+		};
+	};
+	camera1_mclk_off: camera1_mclk_gpio_mode@gpio111 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO111__FUNC_GPIO111>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+
+	/* main2 depth */
+	camera2_pdn_low: camera2_pdn_output_low@gpio109 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO109__FUNC_GPIO109>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera2_pdn_high: camera2_pdn_output_high@gpio109 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO109__FUNC_GPIO109>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	camera2_mclk_2mA: camera2_mclk_2mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_2mA>;
+		};
+	};
+	camera2_mclk_4mA: camera2_mclk_4mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+	camera2_mclk_6mA: camera2_mclk_6mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+	camera2_mclk_8mA: camera2_mclk_8mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_8mA>;
+		};
+	};
+	camera2_mclk_off: camera2_mclk_gpio_mode@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_GPIO100>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+
+	/* sub2 wide */
+	camera3_rst_low: camera3_rst_output_low@gpio102 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO102__FUNC_GPIO102>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera3_rst_high: camera3_rst_output_high@gpio102 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO102__FUNC_GPIO102>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	camera3_mclk_2mA: camera3_mclk_2mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_2mA>;
+		};
+	};
+	camera3_mclk_4mA: camera3_mclk_4mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+	camera3_mclk_6mA: camera3_mclk_6mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+	camera3_mclk_8mA: camera3_mclk_8mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_8mA>;
+		};
+	};
+	camera3_mclk_off: camera3_mclk_gpio_mode@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_GPIO100>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+
+/* main3 marco */
+	camera4_pdn_low: camera4_pdn_output_low@gpio107 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO107__FUNC_GPIO107>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera4_pdn_high: camera4_pdn_output_high@gpio107 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO107__FUNC_GPIO107>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	camera4_mclk_2mA: camera4_mclk_2mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_2mA>;
+		};
+	};
+	camera4_mclk_4mA: camera4_mclk_4mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+	camera4_mclk_6mA: camera4_mclk_6mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+	camera4_mclk_8mA: camera4_mclk_8mA@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <7>;
+		};
+	};
+	camera4_mclk_off: camera4_mclk_gpio_mode@gpio100 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO100__FUNC_GPIO100>;
+			drive-strength = <MTK_DRIVE_4mA>;
+		};
+	};
+
+	camera_pins_default: camdefault {
+	};
+};
+
+&kd_camera_hw1 {
+	status = "okay";
+};
+
+/* CAMERA GPIO end */
+&mediatek_camera {
+	max-cam-num = "5";
+	version = <1>;
+
+	camera0 {
+		compatible    = "huawei,camera0";
+		sensor-index  = "0";
+		mclk-index    = "0";
+		csi-port      = "2";
+		csi-dir       = "0";
+		bit-order     = "0";
+		orientation   = "90";
+		sensor-hfov   = "67";
+		sensor-vfov   = "49";
+
+		i2c-dev-index = <0>;  // IMGSENSOR_I2C_DEV_0
+		pin-type      =
+				"mclk",
+				"avdd",
+				"avdd1",
+				"dvdd_en",
+				"dvdd_sel",
+				"dovdd",
+				"afvdd",
+				"rst";
+		pin-id       = <2 0 0 1 1 0 0 1>;
+
+		pinctrl-names = "rst_0", "rst_1",
+				"dvdd_en_0", "dvdd_en_1",
+				"dvdd_sel_0", "dvdd_sel_1",
+				"mclk_off",
+				"mclk_2mA", "mclk_4mA",
+				"mclk_6mA", "mclk_8mA";
+		pinctrl-0 = <&camera0_rst_low>;
+		pinctrl-1 = <&camera0_rst_high>;
+		pinctrl-2 = <&camera0_vcamd_en_off>;
+		pinctrl-3 = <&camera0_vcamd_en_on>;
+		pinctrl-4 = <&camera0_vcamd_sel_off>;
+		pinctrl-5 = <&camera0_vcamd_sel_on>;
+		pinctrl-6 = <&camera0_mclk_off>;
+		pinctrl-7 = <&camera0_mclk_2mA>;
+		pinctrl-8 = <&camera0_mclk_4mA>;
+		pinctrl-9 = <&camera0_mclk_6mA>;
+		pinctrl-10 = <&camera0_mclk_8mA>;
+
+		cam_vcamio-supply = <&mt_pmic_vcamio_ldo_reg>;
+		cam_vcama-supply  = <&mt_pmic_vcama1_ldo_reg>;
+		cam_vcamaf-supply = <&mt_pmic_vio28_ldo_reg>;
+		cam_vcama1-supply = <&mt_pmic_vmc_ldo_reg>;
+	};
+
+	camera1 {
+		compatible    = "huawei,camera1";
+		sensor-index  = "1";
+		mclk-index    = "3";
+		csi-port      = "1";
+		csi-dir       = "1";
+		bit-order     = "0";
+		orientation   = "270";
+		sensor-hfov   = "63";
+		sensor-vfov   = "40";
+
+		i2c-dev-index = <1>;  // IMGSENSOR_I2C_DEV_1
+		pin-type      =
+				"mclk",
+				"avdd",
+				"dvdd_en",
+				"dvdd_sel",
+				"dovdd",
+				"rst";
+		pin-id       = <2 0 1 1 0 1>;
+
+		pinctrl-names = "rst_0", "rst_1",
+				"dvdd_en_0", "dvdd_en_1",
+				"dvdd_sel_0", "dvdd_sel_1",
+				"mclk_off",
+				"mclk_2mA", "mclk_4mA",
+				"mclk_6mA", "mclk_8mA";
+
+		pinctrl-0 = <&camera1_rst_low>;
+		pinctrl-1 = <&camera1_rst_high>;
+		pinctrl-2 = <&camera1_vcamd_en_off>;
+		pinctrl-3 = <&camera1_vcamd_en_on>;
+		pinctrl-4 = <&camera1_vcamd_sel_off>;
+		pinctrl-5 = <&camera1_vcamd_sel_on>;
+		pinctrl-6 = <&camera1_mclk_off>;
+		pinctrl-7 = <&camera1_mclk_2mA>;
+		pinctrl-8 = <&camera1_mclk_4mA>;
+		pinctrl-9 = <&camera1_mclk_6mA>;
+		pinctrl-10 = <&camera1_mclk_8mA>;
+
+		cam_vcamio-supply = <&mt_pmic_vcamio_ldo_reg>;
+		cam_vcama-supply  = <&mt_pmic_vcama2_ldo_reg>;
+
+	};
+
+	camera2 {
+		compatible    = "huawei,camera2";
+		sensor-index  = "2";
+		mclk-index    = "1";
+		csi-port      = "0"; // 0B
+		csi-dir       = "0";
+		bit-order     = "0";
+		orientation   = "90";
+		sensor-hfov   = "75";
+		sensor-vfov   = "60";
+
+		i2c-dev-index = <1>;  // IMGSENSOR_I2C_DEV_1
+		pin-type      =
+				"mclk",
+				"avdd",
+				"dovdd",
+				"pwdn";
+		pin-id       = <2 0 0 1>;
+
+		pinctrl-names = "pwdn_0", "pwdn_1",
+				"mclk_off",
+				"mclk_2mA", "mclk_4mA",
+				"mclk_6mA", "mclk_8mA";
+
+		pinctrl-0 = <&camera2_pdn_low>;
+		pinctrl-1 = <&camera2_pdn_high>;
+		pinctrl-2 = <&camera2_mclk_off>;
+		pinctrl-3 = <&camera2_mclk_2mA>;
+		pinctrl-4 = <&camera2_mclk_4mA>;
+		pinctrl-5 = <&camera2_mclk_6mA>;
+		pinctrl-6 = <&camera2_mclk_8mA>;
+
+		cam_vcamio-supply = <&mt_pmic_vcamio_ldo_reg>;
+		cam_vcama-supply  = <&mt_pmic_vcama2_ldo_reg>;
+	};
+
+	camera3 {
+		compatible    = "huawei,camera3";
+		sensor-index  = "3";
+		mclk-index    = "1";
+		csi-port      = "0"; // 0A
+		laneAssign    = "0x3502";
+		csi-dir       = "0";
+		bit-order     = "0";
+		orientation   = "90";
+		sensor-hfov   = "75";
+		sensor-vfov   = "60";
+
+		i2c-dev-index = <1>;  // IMGSENSOR_I2C_DEV_1
+		pin-type      =
+				"mclk",
+				"avdd",
+				"dvdd",
+				"dovdd",
+				"rst";
+		pin-id       = <2 0 0 0 1>;
+
+		pinctrl-names = "rst_0", "rst_1",
+				"mclk_off",
+				"mclk_2mA", "mclk_4mA",
+				"mclk_6mA", "mclk_8mA";
+
+		pinctrl-0 = <&camera3_rst_low>;
+		pinctrl-1 = <&camera3_rst_high>;
+		pinctrl-2 = <&camera3_mclk_off>;
+		pinctrl-3 = <&camera3_mclk_2mA>;
+		pinctrl-4 = <&camera3_mclk_4mA>;
+		pinctrl-5 = <&camera3_mclk_6mA>;
+		pinctrl-6 = <&camera3_mclk_8mA>;
+
+		cam_vcamio-supply = <&mt_pmic_vcamio_ldo_reg>;
+		cam_vcama-supply  = <&mt_pmic_vcama2_ldo_reg>;
+		cam_vcamd-supply  = <&mt_pmic_vcamd_ldo_reg>;
+	};
+
+	camera4 {
+		compatible    = "huawei,camera3";
+		sensor-index  = "4";
+		mclk-index    = "1";
+		csi-port      = "0"; // 0A
+		csi-dir       = "0";
+		bit-order     = "0";
+		orientation   = "90";
+		sensor-hfov   = "75";
+		sensor-vfov   = "60";
+
+		i2c-dev-index = <0>;  // IMGSENSOR_I2C_DEV_0
+		pin-type      =
+				"mclk",
+				"avdd",
+				"dovdd",
+				"pwdn";
+		pin-id       = <2 0 0 1>;
+
+		pinctrl-names = "pwdn_0", "pwdn_1",
+				"mclk_off",
+				"mclk_2mA", "mclk_4mA",
+				"mclk_6mA", "mclk_8mA";
+
+		pinctrl-0 = <&camera4_pdn_low>;
+		pinctrl-1 = <&camera4_pdn_high>;
+		pinctrl-2 = <&camera4_mclk_off>;
+		pinctrl-3 = <&camera4_mclk_2mA>;
+		pinctrl-4 = <&camera4_mclk_4mA>;
+		pinctrl-5 = <&camera4_mclk_6mA>;
+		pinctrl-6 = <&camera4_mclk_8mA>;
+
+		cam_vcamio-supply = <&mt_pmic_vcamio_ldo_reg>;
+		cam_vcama-supply  = <&mt_pmic_vcama2_ldo_reg>;
+	};
+};
+
+/* CAMERA */
+&i2c2 {
+	clock-frequency = <400000>;
+	camera_main:camera_main@32 {
+		compatible = "mediatek,camera_main";
+		reg = <0x32>;
+		status = "okay";
+	};
+	camera_main_eeprom:camera_main_eeprom@52 {
+		compatible = "mediatek,camera_main_eeprom";
+		reg = <0x52>;
+		status = "okay";
+	};
+	camera_main_af:camera_main_af@0c {
+		compatible = "mediatek,camera_main_af";
+		reg = <0x0c>;
+		status = "okay";
+	};
+
+	camera_main_three:camera_main_three@28 {
+		compatible = "mediatek,camera_main_three";
+		reg = <0x28>;
+		status = "okay";
+	};
+	camera_main_three_eeprom:camera_main_three_eeprom@58 {
+		compatible = "mediatek,camera_main_three_eeprom";
+		reg = <0x58>;
+		status = "okay";
+	};
+};
+
+&i2c4 {
+	clock-frequency = <400000>;
+	camera_sub:camera_sub@36 {
+		compatible = "mediatek,camera_sub";
+		reg = <0x36>;
+		status = "okay";
+	};
+	camera_sub_eeprom:camera_sub_eeprom@52 {
+		compatible = "mediatek,camera_sub_eeprom";
+		reg = <0x52>;
+		status = "okay";
+	};
+	camera_main_two:camera_main_two@28 {
+		compatible = "mediatek,camera_main_two";
+		reg = <0x28>;
+		status = "okay";
+	};
+	camera_sub_two:camera_sub_two@38 {
+		compatible = "mediatek,camera_sub_two";
+		reg = <0x38>;
+		status = "okay";
+	};
+	camera_sub_two_eeprom:camera_sub_two_eeprom@68 {
+		compatible = "mediatek,camera_sub_two_eeprom";
+		reg = <0x68>;
+		status = "okay";
+	};
+};
+
+&i2c6 {
+	clock-frequency = <400000>;
+	flashlights_lm3642_i2c@63 {
+		compatible = "mediatek,flashlights_lm3642_i2c";
+		reg = <0x63>;
+		status = "okay";
+	};
+	flashlights_mp3331_i2c@67 {
+		compatible = "mediatek,flashlights_mp3331_i2c";
+		reg = <0x67>;
+		status = "okay";
+	};
+	flashlights_aw3642_i2c@7F {
+		compatible = "mediatek,flashlights_aw3642_i2c";
+		reg = <0x7F>;
+		status = "okay";
+	};
+};
+
+&flashlights_mt6370 {
+	status = "disabled";
+};
+
+&flashlights_lm3642 {
+	compatible = "mediatek,flashlights_lm3642";
+	decouple = <0>;
+	channel@1 {
+		type = <0>;
+		ct = <0>;
+		part = <1>;
+	};
+};
+
+&flashlights_mp3331 {
+	compatible = "mediatek,flashlights_mp3331";
+	decouple = <0>;
+	channel@1 {
+		type = <0>;
+		ct = <0>;
+		part = <1>;
+	};
+};
+
+&flashlights_aw3642 {
+	compatible = "mediatek,flashlights_aw3642";
+	decouple = <0>;
+	channel@1 {
+		type = <0>;
+		ct = <0>;
+		part = <1>;
+	};
+};
+
+/* CAMERA end */
+

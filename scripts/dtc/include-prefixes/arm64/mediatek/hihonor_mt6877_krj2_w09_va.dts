@@ -1,0 +1,42 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#ifndef CONFIG_FPGA_EARLY_PORTING
+#include <dt-bindings/pinctrl/mt6877-pinfunc.h>
+#endif
+#include "mediatek/hihonor_mt6877_krj2_w09_va/hihonor.dtsi"
+
+&rootparam {
+	mtk,boardid = <4 2 6 4>;
+	mtk,board_name = "KRJ2_W09_VA";
+	mtk,product_name = "KRJ2-W09";
+	hardware_version = "ASF6";
+};
+
+&singleap_wifionly {
+	compatible = "singleap,wifionly";
+	status = "okay";
+	is_wifionly = "1";
+};
+
+&dev_detect {
+    compatible = "huawei,dev_detect";
+    status = "okay";
+};
+
+&mt6315_3_regulator {
+    status = "disabled";
+};
+
+&antenna_boardid_detect {
+	compatible = "huawei,antenna_boardid_detect";
+	ant_gpio = <&pio 102 0>;
+	func_type = <1>;
+	expect_value = <2000>;
+	status = "ok";
+};
+
+#include <hihonor_mt6877_krj2/cust.dtsi>
+
+/*End of this file, DO NOT ADD ANYTHING HERE*/

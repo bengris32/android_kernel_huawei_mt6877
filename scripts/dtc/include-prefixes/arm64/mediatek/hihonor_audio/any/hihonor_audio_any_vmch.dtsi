@@ -1,0 +1,80 @@
+#include "../../hihonor_mt6358_vmch_reused.dtsi"
+
+&audio_cust_info {
+	compatible = "mtk,audio_cust_info";
+	status = "ok";
+	use_simple_pa = <1>; /* select 1: use, 0: not use */
+	simple_pa_gpio = <&pio 169 0>; /* GPIO169, gpionum is 329 + 169 = 498 */
+	pinctrl-names = "aud_pa_pin_default";
+	pinctrl-0 = <&aud_pa_pin_default>;
+};
+
+&pio {
+	aud_pa_pin_default: aud_pa_pin_default {
+		pins_cmd1_dat {
+			pinmux = <PINMUX_GPIO169__FUNC_GPIO169>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+};
+
+&audio_hw_config {
+	product_name = "mt6768";
+	mic_silence_continuous_check_times = "5";
+	speaker_test_content = "speaker";
+	audio_param_path = "odm/etc/audio/audio_param";
+	audio_param_ce_path = "odm/etc/audio/audio_param_ce";
+	hardware_info {
+		mic_num = "2";
+		mic_type = "0003"; /* 0001 sub mic   0002 main mic   0004 sub mic2   0008 main mic2 */
+	};
+};
+
+&ana_hs {
+	compatible = "huawei,ana_hs";
+	status = "ok";
+	ana_hs_core@0 {
+		compatible = "huawei,ana_hs_core";
+		bus_type = <0>; /* 0: gpio,  1: i2c */
+
+		/* if use gpio */
+		gpio_num = <1>;
+		gpio_type = <0>; // 0: SOC,  1: codec
+		gpios = <&pio 179 0>;  /* gpio_mos_switch[H:mos to hs, L:mos to usb], gpio_mic_gnd[H:audio sbu1->mic, audio sbu2->gnd] */
+		gpio_init_val = <0>;  /* 0 for low, 1 for high for gpio direction output */
+
+		/* plug_out sequence */
+		plug_out_seq = <
+			0 0 0 0
+		>;
+
+		/* mic_gnd_switch used gpio */
+		mic_gnd_sequence = <
+			0 0 0 150
+		>;
+
+		regulator_used;
+		ana_hs_switch-supply = <&mt_pmic_vmch_ldo_reg>;
+		ana_hs_switch_vol = <3300000>;
+		status = "ok";
+	};
+};
+
+/* accdet start */
+&accdet {
+	/* accdet micbias voltage: 0x07,2.7v;0x05,2.5v;0x02,1.9v */
+	accdet-mic-vol = <6>;
+	headset-mode-setting = <0x500 0x500 1 0x1f0 0x800 0x800 0x20 0x44>;
+	accdet-plugout-debounce = <1>;
+	/*1:ACC mode, 2:low cost without in bias, 6:low cost with in bias*/
+	accdet-mic-mode = <1>;
+	/*0--MD_MAX--UP_MAX--DW_MAX*/
+	headset-three-key-threshold = <0 80 192 400>;
+	headset-three-key-threshold-CDD = <0 121 192 600>;
+	/*0--MD_MAX--VOICE_MAX--UP_MAX--DW_MAX*/
+	headset-four-key-threshold = <0 58 121 192 400>;
+	status = "okay";
+};
+/* accdet end */
+

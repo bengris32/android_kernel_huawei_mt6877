@@ -1,0 +1,13 @@
+&antenna_board_match {
+        compatible = "huawei,antenna_board_match";
+        io-channels = <&auxadc 8>;
+        io-channel-names = "antenna_channel";
+        antenna_board_match_range = <750 1050>;
+        status = "ok";
+};
+
+&dev_detect {
+        compatible = "huawei,dev_detect";
+        status = "ok";
+};
+

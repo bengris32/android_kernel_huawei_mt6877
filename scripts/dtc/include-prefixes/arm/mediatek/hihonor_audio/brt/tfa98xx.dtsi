@@ -1,0 +1,41 @@
+&i2c7 {
+    tfa98xx_smartpa@34 {
+        /* channel-config definition:
+           1: primary_left
+           2: primary_right
+           4: secondary_left
+           8: secondary_right
+        */
+        compatible = "tfa,tfa98XX";
+        reg = <0x34>;
+        channel-config = <4>;
+        reset-gpio = <&pio 126 0>;
+        irq-gpio = <&pio 31 0>;
+        status = "okay";
+    };
+
+    tfa98xx_smartpa@35 {
+        compatible = "tfa,tfa98XX";
+        reg = <0x35>;
+        channel-config = <1>;
+        irq-gpio = <&pio 109 0>;
+        status = "okay";
+    };
+
+    tfa98xx_smartpa@36 {
+        compatible = "tfa,tfa98XX";
+        reg = <0x36>;
+        channel-config = <2>;
+        irq-gpio = <&pio 17 0>;
+        status = "okay";
+    };
+
+    tfa98xx_smartpa@37 {
+        compatible = "tfa,tfa98XX";
+        reg = <0x37>;
+        channel-config = <8>;
+        irq-gpio = <&pio 3 0>;
+        status = "okay";
+    };
+};
+

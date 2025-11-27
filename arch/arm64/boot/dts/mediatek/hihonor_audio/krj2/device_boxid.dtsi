@@ -1,0 +1,92 @@
+/* Box ID END */
+&pio {
+	/* speaker box up left gpio config */
+	speaker_box_up_l_on: speaker_box_up_l_on {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO183__FUNC_GPIO183>;
+			slew-rate = <0>;
+			bias-pull-up;
+		};
+	};
+	speaker_box_up_l_off: speaker_box_up_l_off {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO183__FUNC_GPIO183>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+
+	/* speaker box up right gpio config */
+	speaker_box_up_r_on: speaker_box_up_r_on {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO185__FUNC_GPIO185>;
+			slew-rate = <0>;
+			bias-pull-up;
+		};
+	};
+	speaker_box_up_r_off: speaker_box_up_r_off {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO185__FUNC_GPIO185>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+
+	/* speaker box down left gpio config */
+	speaker_box_dw_l_on: speaker_box_dw_l_on {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO182__FUNC_GPIO182>;
+			slew-rate = <0>;
+			bias-pull-up;
+		};
+	};
+	speaker_box_dw_l_off: speaker_box_dw_l_off {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO182__FUNC_GPIO182>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+
+	/* speaker box down right gpio config */
+	speaker_box_dw_r_on: speaker_box_dw_r_on {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO184__FUNC_GPIO184>;
+			slew-rate = <0>;
+			bias-pull-up;
+		};
+	};
+	speaker_box_dw_r_off: speaker_box_dw_r_off {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO184__FUNC_GPIO184>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+};
+
+&deviceboxID {
+	compatible = "huawei,deviceboxID";
+	status = "ok";
+	check_mode = "gpio";
+	box_num = <4>;
+	enable_boxID = <1 1 1 1>;
+	gpio_num = <1 1 1 1>;
+	speaker_map = <6 2>;
+	receiver_map = <6 2>;
+	box3rd_map = <6 2>;
+	box4th_map = <6 2>;
+
+	gpio_speakerID = <&pio 183 0>;
+	gpio_receiverID = <&pio 185 0>;
+	gpio_3rdboxID = <&pio 182 0>;
+	gpio_4thboxID = <&pio 184 0>;
+
+	pinctrl-names = "default",
+			"idle";
+	pinctrl-0 = <&speaker_box_up_l_on &speaker_box_up_r_on
+		     &speaker_box_dw_l_on &speaker_box_dw_r_on >;
+	pinctrl-1 = <&speaker_box_up_l_off &speaker_box_up_r_off
+		     &speaker_box_dw_l_off &speaker_box_dw_r_off >;
+};
+/* Box ID END */

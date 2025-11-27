@@ -1,0 +1,15 @@
+#include "../hihonor_fpkit/kkg/hihonor-fingerprint.dtsi"
+
+&mt_pmic_vcamio_ldo_reg {
+	regulator-min-microvolt = <1700000>;
+	regulator-max-microvolt = <1900000>;
+	regulator-default-on = <2>; /* 0:skip, 1: off, 2:on */
+	regulator-boot-on;
+};
+
+
+&spi5 {
+	fingerprint_sensor@0 {
+		fp_vddio-supply = <&mt_pmic_vcamio_ldo_reg >; // 1.8v
+	};
+};

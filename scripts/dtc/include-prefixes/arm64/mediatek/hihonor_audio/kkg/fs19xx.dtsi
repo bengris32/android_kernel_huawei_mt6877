@@ -1,0 +1,9 @@
+&i2c6 {
+    fs19xx_smartpa@35 {
+        compatible = "foursemi,fs19xx";
+        reg = <0x35>;
+        fsm,rst-gpio = <&pio 110 0>;
+        fsm,rst-gpio2 = <&pio 111 0>;
+        status = "okay";
+    };
+};

@@ -1,0 +1,3 @@
+config FS19XX
+	bool "foursemi smartpa fs19xx driver"
+	default n

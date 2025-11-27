@@ -1,0 +1,18 @@
+
+#include "../hihonor_charger/mt6877_gia_honor_charger.dtsi"
+
+&i2c7 {
+	bq25970@65 {
+		status = "ok";
+	};
+};
+
+&i2c0 {
+	bq25970@65 {
+		status = "ok";
+	};
+
+	fairchild_fsa9685@25 {
+		status = "ok";
+	};
+};

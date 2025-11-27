@@ -1,0 +1,315 @@
+#include "../lcdkit3.0/krj2_5g/devkit_lcd_kit.dtsi"
+
+&huawei_lcd_panel {
+		compatible = "huawei,lcd_panel_type";
+		product_id = <4001>;
+		detect_type = <2>; /*0:DETECT_GPIOID  1:DETECT_CHIPID  2:DETECT_LCD_TYPE */
+		gpio_id = <138 139>; /*ID0 ID1*/
+		support_lcd_type = "LCD_KIT";
+		iovcc_lcd = <2 31>;
+};
+
+&reserved_memory {
+};
+
+
+/* chosen */
+&chosen {
+	atag,videolfb-fb_base_l = <0x7e605000>;
+	atag,videolfb-fb_base_h = <0x0>;
+	atag,videolfb-islcmfound = <1>;
+	atag,videolfb-islcm_inited = <0>;
+	atag,videolfb-fps= <6000>;
+	atag,videolfb-vramSize= <0x1be0000>;
+	atag,videolfb-lcmname=
+		"nt35595_fhd_dsi_cmd_truly_nt50358_drv";
+};
+
+&pio {
+	mtkfb_pins_lcm_dsi_te: lcm_dsi_te {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO39__FUNC_DSI_TE>;
+		};
+	};
+};
+
+&dispsys_config {
+	pinctrl-names =
+		"mode_te_te";
+	pinctrl-0 = <&mtkfb_pins_lcm_dsi_te>;
+	status = "okay";
+};
+
+&mipi_tx_config0 {
+    compatible = "mediatek,mipi_tx_config0",
+            "mediatek,mt6873-mipi-tx-cphy";
+    reg = <0 0x11e50000 0 0x1000>;
+    clocks = <&clk26m>;
+    #clock-cells = <0>;
+    #phy-cells = <0>;
+    clock-output-names = "mipi_tx0_pll";
+};
+
+
+&dsi0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	panel@0 {
+		compatible = "kit_panel_common";
+		reg = <0>;
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+	};
+	ports {
+		port {
+			dsi_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+	};
+};
+
+&pwmleds {
+	compatible = "mediatek,pwm-leds";
+
+	backlight {
+		label = "lcd-backlight";
+		pwms = <&disp_pwm 0 39385>;
+		led-bits = <13>;
+		trans-bits = <11>;
+		pwm-names = "lcd-backlight";
+                default-state = "on";
+	};
+};
+
+&i2c6{
+	ti,lp8556@2c{
+		compatible = "ti,lp8556";
+		lp8556_support = <1>;
+		reg = <0x2c>;
+		lp8556_i2c_bus_id = <6>;
+		lp8556_hw_enable = <1>;
+		lp8556_hw_en_gpio = <107>;
+		bl_on_lk_mdelay = <5>;
+		bl_on_kernel_mdelay = <5>;
+		bl_led_num = <6>;
+		bl_level = <4095>;
+		lp8556_device_control = <0x85>;
+		lp8556_eprom_cfg0 = <0xaa>;
+		lp8556_eprom_cfg1 = <0xce>;
+		lp8556_eprom_cfg2 = <0x24>;
+		lp8556_eprom_cfg3 = <0x52>;
+		lp8556_eprom_cfg4 = <0x72>;
+		lp8556_eprom_cfg5 = <0x00>;
+		lp8556_eprom_cfg6 = <0x40>;
+		lp8556_eprom_cfg7 = <0xf7>;
+		lp8556_eprom_cfg9 = <0x80>;
+		lp8556_eprom_cfgA = <0x0f>;
+		lp8556_eprom_cfgE = <0x0e>;
+		lp8556_eprom_cfg9E = <0x22>;
+		lp8556_led_enable = <0x3f>;
+		lp8556_eprom_cfg98 = <0x00>;
+		lp8556_level_lsb = <0x10>;
+		lp8556_level_msb = <0x11>;
+	};
+
+        sy,sy7758@2e{
+                compatible = "sy,sy7758";
+                sy7758_support = <1>;
+                reg = <0x2e>;
+                sy7758_i2c_bus_id = <6>;
+                sy7758_hw_enable = <1>;
+                sy7758_hw_en_gpio = <107>;
+                bl_on_lk_mdelay = <5>;
+                bl_on_kernel_mdelay = <5>;
+                bl_led_num = <6>;
+                bl_level = <4095>;
+                sy7758_device_control = <0x84>;
+                sy7758_eprom_cfg0 = <0xaa>;
+                sy7758_eprom_cfg1 = <0xce>;
+                sy7758_eprom_cfg2 = <0x24>;
+                sy7758_eprom_cfg3 = <0x52>;
+                sy7758_eprom_cfg4 = <0x72>;
+                sy7758_eprom_cfg5 = <0x00>;
+                sy7758_eprom_cfg6 = <0x40>;
+                sy7758_eprom_cfg7 = <0xf7>;
+                sy7758_eprom_cfg9 = <0x80>;
+                sy7758_eprom_cfgA = <0x0f>;
+                sy7758_eprom_cfgE = <0x0e>;
+                sy7758_eprom_cfg9E = <0x22>;
+                sy7758_led_enable = <0x3f>;
+                sy7758_eprom_cfg98 = <0x00>;
+                sy7758_level_lsb = <0x10>;
+                sy7758_level_msb = <0x11>;
+        };
+
+        realtek,rt8555@31{
+                compatible = "realtek,rt8555";
+                rt8555_support = <1>;
+                reg = <0x31>;
+                rt8555_i2c_bus_id = <6>;
+                rt8555_hw_enable = <1>;
+                rt8555_hw_en_gpio = <107>;
+                bl_on_lk_mdelay = <5>;
+                bl_on_kernel_mdelay = <5>;
+                bl_led_num = <6>;
+                bl_level = <1023>;
+                bl_set_long_slope = <0x70>;
+                rt8555_control_mode = <0xCF>;
+                rt8555_current_protection = <0xD3>;
+                rt8555_current_setting = <0xA5>;
+                rt8555_voltage_setting = <0x00>;
+                rt8555_brightness_setting = <0x71>;
+                rt8555_time_control = <0x7F>;
+                rt8555_mode_devision = <0x04>;
+                rt8555_compensation_duty  = <0x00>;
+                rt8555_clk_pfm_enable  = <0x00>;
+                rt8555_led_protection = <0x00>;
+                rt8555_level_lsb = <0x04>;
+                rt8555_level_msb = <0x05>;
+        };
+
+        ktz,ktz8864@11{
+                compatible = "ktz,ktz8864";
+                ktz8864_support = <1>;
+                reg = <0x11>;
+                dual_ic = <1>;
+                ktz8864_i2c_bus_id = <6>;
+                ktz8864_2_i2c_bus_id = <7>;
+                ktz8864_only_backlight = <0>;
+                ktz8864_hw_enable = <1>;
+                ktz8864_hw_en_gpio = <107>;
+                ktz8864_hw_en_pull_low = <1>;
+                bl_on_lk_mdelay = <5>;
+                bl_on_kernel_mdelay = <5>;
+                bl_level = <1960>;
+                ktz8864_10000_bl = <1>;
+                bl_max_10000_level = <7680>;
+                ktz8864_bl_config_1 = <0x40>;
+                ktz8864_bl_config_2 = <0xD5>;
+                ktz8864_bl_brightness_lsb = <0x00>;
+                ktz8864_bl_brightness_msb = <0x00>;
+                ktz8864_auto_freq_low = <0x00>;
+                ktz8864_auto_freq_high = <0x00>;
+                ktz8864_bl_en = <0x17>;
+                ktz8864_display_bias_config_1 = <0x99>;
+                ktz8864_2_display_bias_config_1 = <0x18>;
+                ktz8864_display_bias_config_2 = <0x91>;
+                ktz8864_display_bias_config_3 = <0x00>;
+                ktz8864_lcm_boost_bias = <0x30>;
+                ktz8864_vpos_bias = <0x28>;
+                ktz8864_vneg_bias = <0x28>;
+                ktz8864_bl_option_1 = <0x46>;
+                ktz8864_bl_option_2 = <0x36>;
+                ktz8864_bl_max_level = <2047>;
+                ktz8864_hidden_reg_support = <0>;
+                ktz8864_pull_boost_support = <1>;
+                ktz8864_check_fault_support = <1>;
+                ktz8864_pull_down_boost = <0x20>;
+                ktz8864_enable_vsp_vsn = <0x99>;
+                ktz8864_pull_up_boost = <0x30>;
+        };
+
+        ti,lm36274@11{
+                compatible = "ti,lm36274";
+                lm36274_support = <1>;
+                reg = <0x11>;
+                dual_ic = <1>;
+                lm36274_i2c_bus_id = <6>;
+                lm36274_2_i2c_bus_id = <7>;
+                lm36274_only_backlight = <0>;
+                lm36274_hw_enable = <1>;
+                lm36274_hw_en_gpio = <107>;
+                lm36274_hw_en_pull_low = <1>;
+                bl_on_lk_mdelay = <5>;
+                bl_on_kernel_mdelay = <5>;
+                bl_level = <1960>;
+                lm36274_10000_bl = <1>;
+		bl_max_10000_level = <7680>;
+                lm36274_bl_config_1 = <0x40>;
+                lm36274_bl_config_2 = <0x85>;
+                lm36274_bl_brightness_lsb = <0x00>;
+                lm36274_bl_brightness_msb = <0x00>;
+                lm36274_auto_freq_low = <0x00>;
+                lm36274_auto_freq_high = <0x00>;
+                lm36274_bl_en = <0x17>;
+                lm36274_display_bias_config_1 = <0x99>;
+                lm36274_2_display_bias_config_1 = <0x18>;
+                lm36274_display_bias_config_2 = <0x91>;
+                lm36274_display_bias_config_3 = <0x00>;
+                lm36274_lcm_boost_bias = <0x30>;
+                lm36274_vpos_bias = <0x28>;
+                lm36274_vneg_bias = <0x28>;
+                lm36274_bl_option_1 = <0x46>;
+                lm36274_bl_option_2 = <0x36>;
+                lm36274_bl_max_level = <2047>;
+                lm36274_check_fault_support = <1>;
+                lm36274_hidden_reg_support = <0>;
+                lm36274_pull_boost_support = <0>;
+                lm36274_pull_down_boost = <0x20>;
+                lm36274_enable_vsp_vsn = <0x99>;
+                lm36274_pull_up_boost = <0x30>;
+                lm36274_extend_rev_support = <1>;
+                lm36274_dimming_support = <1>;
+                lm36274_dimming_config = <0xD5>;
+                lm36274_dimming_resume = <0x85>;
+        };
+        rt,rt4831@11{
+                compatible = "rt,rt4831";
+                rt4831_support = <1>;
+                reg = <0x11>;
+                dual_ic = <1>;
+                rt4831_i2c_bus_id = <6>;
+                rt4831_2_i2c_bus_id = <7>;
+                rt4831_only_backlight = <0>;
+                rt4831_hw_enable = <1>;
+                rt4831_hw_en_gpio = <107>;
+                rt4831_hw_en_pull_low = <1>;
+                bl_on_lk_mdelay = <5>;
+                bl_on_kernel_mdelay = <5>;
+                bl_level = <1960>;
+                rt4831_10000_bl = <1>;
+                bl_max_10000_level = <7680>;
+                rt4831_bl_config_1 = <0x40>;
+                rt4831_bl_config_2 = <0xD5>;
+                rt4831_bl_brightness_lsb = <0x00>;
+                rt4831_bl_brightness_msb = <0x00>;
+                rt4831_auto_freq_low = <0x00>;
+                rt4831_auto_freq_high = <0x00>;
+                rt4831_reg_hidden_f0 = <0x69>;
+                rt4831_reg_hidden_b1 = <0x6C>;
+                rt4831_bl_en = <0x17>;
+                rt4831_display_bias_config_1 = <0x99>;
+                rt4831_2_display_bias_config_1 = <0x18>;
+                rt4831_display_bias_config_2 = <0x91>;
+                rt4831_display_bias_config_3 = <0x00>;
+                rt4831_lcm_boost_bias = <0x30>;
+                rt4831_vpos_bias = <0x28>;
+                rt4831_vneg_bias = <0x28>;
+                rt4831_bl_option_1 = <0x46>;
+                rt4831_bl_option_2 = <0x36>;
+                rt4831_bl_max_level = <2047>;
+                rt4831_check_fault_support = <1>;
+                rt4831_hidden_reg_support = <0>;
+                rt4831_pull_boost_support = <1>;
+                rt4831_pull_down_boost = <0x20>;
+                rt4831_enable_vsp_vsn = <0x99>;
+                rt4831_pull_up_boost = <0x30>;
+        };
+
+
+	tps65132@3e {
+		compatible = "ti,tps65132";
+		reg = <0x3e>;
+		tps65132_i2c_bus_id = <6>;
+		tps65132_support = <1>;
+		ocp2138_support = <1>;
+		bias_hw_en = <1>;
+		bias_hw_en_gpio = <108>;
+		status = "ok";
+	};
+};

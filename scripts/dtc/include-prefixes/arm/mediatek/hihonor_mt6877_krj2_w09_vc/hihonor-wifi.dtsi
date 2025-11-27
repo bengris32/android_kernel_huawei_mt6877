@@ -1,0 +1,10 @@
+&huawei_wifi_info {
+        compatible = "huawei,huawei_wifi_info";
+        status = "okay";
+        ini_type = "KRJ2";
+        wifi_chiptype = "WIFI_MTK_6635X";
+        power_limit = "KRJ2";
+        antenna_types = "KRJ2";
+        wifi_cfg_type = "KRJ2_";
+        siso_support = "no";
+};

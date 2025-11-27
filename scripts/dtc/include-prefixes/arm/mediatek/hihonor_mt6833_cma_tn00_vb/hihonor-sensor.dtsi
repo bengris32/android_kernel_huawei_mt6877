@@ -1,0 +1,12 @@
+&mt_pmic_vio28_ldo_reg {
+        regulator-always-on;
+};
+&huawei_sensor_info {
+        compatible = "huawei,huawei_sensor_info";
+        product_number = <20>;
+        status = "okay";
+        stk8321_direction = <3>;
+        da6618_direction = <2>;
+        mc34x9_direction = <3>;
+	mag_eliminate_current_effect = <1>;/*open mag charge effect*/
+};

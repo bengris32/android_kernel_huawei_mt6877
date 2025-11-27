@@ -1,0 +1,10 @@
+&huawei_sensor_info {
+	compatible = "huawei,huawei_sensor_info";
+	bma4xy_direction = <3>;
+	kx022_direction = <3>;
+	lis2dwl_direction = <3>;
+	huawei_virt_prox = <1>;
+	gyro_calibrate_timeout = <5000>;
+	product_number = <15>;
+	status = "okay";
+};

@@ -1,0 +1,2 @@
+#include "../hihonor_fpkit/tfy/hihonor-fingerprint.dtsi"
+#include "../hihonor_mt6360_ldo5_reused.dtsi"

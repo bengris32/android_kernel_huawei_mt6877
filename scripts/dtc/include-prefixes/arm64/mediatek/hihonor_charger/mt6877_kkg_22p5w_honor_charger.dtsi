@@ -1,0 +1,279 @@
+&charger {
+	ac_charger_current = <2500000>;
+	ac_charger_input_current = <2300000>;
+	fcp_charger_current = <2200000>;
+	fcp_charger_input_current = <1400000>;
+	non_std_ac_charger_current = <1200000>;
+        max_charger_voltage = <12000000>;
+	pd_vbus_upper_bound = <10000000>;
+	dpm_enable;
+	bc12_charger = <0>; /* mt6360 do bc12 */
+	battery_cv = <4380000>;
+	iterm = <200000>;
+	vbus_max_limit = <11500>;
+	jeita_temp_t3_to_t4_cv = <4100000>;
+	jeita_temp_t2_to_t3_cv = <4380000>;
+	jeita_temp_t1_to_t2_cv = <4380000>;
+	jeita_temp_t0_to_t1_cv = <4380000>;
+	jeita_temp_t3_to_t4_cur = <1715000>;
+	jeita_temp_t2_to_t3_cur = <3430000>;
+	jeita_temp_t1_to_t2_cur = <1470000>;
+	jeita_temp_t0_to_t1_cur = <490000>;
+	dynamic_iterm_en;
+	jeita_temp_t0_to_t1_iterm = <200000>;
+	jeita_temp_t1_to_t2_iterm = <200000>;
+	jeita_temp_t2_to_t3_iterm = <200000>;
+	jeita_temp_t3_to_t4_iterm = <200000>;
+	sdp_jeita_temp_t2_to_t3_cv = <4380000>;
+	sdp_jeita_temp_t2_to_t3_iterm = <200000>;
+	vdpm_buf_limit = <100>;
+	vdpm_para =
+		"-32767", "4000", "4240", "50",
+		"4000", "4200", "4440", "50",
+		"4200", "32767", "4600", "50";
+	charge_full_design = <5000000>;
+};
+
+&pio {
+	sm5450_irq_pins_default: sm5450_irq_pins_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO23__FUNC_GPIO23>;
+			slew-rate = <0>;
+			bias-pull-up;
+		};
+	};
+};
+
+&i2c0 {
+	sm5450@6F{
+		compatible = "sm5450";
+		reg = <0x6F>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sm5450_irq_pins_default>;
+		intr_gpio_num = <23>;
+		intr_gpio = <&pio 23 0>;
+		ic_role = <0>;
+		support_unbalanced_current_sc = <0>;
+		support_esd_protect = <1>;
+		use_typec_plugout_to_quick_exit = <1>;
+		adc_channel_vbat_sys = <14>;
+		fcp_support = <1>;
+		scp_support = <1>;
+		lvc_ibat_regulator = <12200>;
+		lvc_vbat_regulator = <4500>;
+		lvc_vout_regulator = <4550>;
+		lvc_ibus_regulator = <5600>;
+		sc_ibat_regulator = <12200>;
+		sc_vbat_regulator = <4500>;
+		sc_vout_regulator = <4550>;
+		sc_ibus_regulator = <5600>;
+		lvc_vusb2vbus_drop_en = <1>;
+		sc_vusb2vbus_drop_en = <1>;
+		bat_comp = <175>;
+		vclamp = <0>;
+		r_coul_mohm = <5>;
+                is_use_platform_battery_voltage = <1>;
+		status = "ok";
+	};
+};
+&huawei_charger {
+	compatible = "huawei,charger";
+	status = "okay";
+};
+
+&huawei_battery {
+	compatible = "huawei,battery";
+	voltage_max_design = <4380000>;
+	use_third_coul = <0>;
+	status = "okay";
+};
+
+
+&lk_charger{
+	ac_charger_current = <1050000>;
+	ac_charger_input_current = <1050000>;
+	non_std_ac_charger_current = <1050000>;
+	max_charger_voltage = <12000000>;
+	is_power_path;
+	poweron_charger_enable = <1>;
+
+	/* charging anime */
+	led_brightness = <200>;
+};
+
+&direct_charge_ps {
+	status = "ok";
+};
+
+&direct_charger {
+	status = "disabled";
+};
+
+&huawei_ptst {
+	compatible = "huawei,power_test";
+	dc_mmi = <1>;
+	dc_mmi_para = <45 0x01 0 1000 1>;
+	status = "ok";
+};
+
+&direct_charger_sc {
+	use_5A = <1>;
+	dc_volt_ratio = <2>;
+	max_adaptor_vset = <11000>;
+	init_adapter_vset = <8800>;
+	delta_err_10v2p25a = <150>;
+	vol_err_th = <500>;
+	adaptor_leakage_current_th = <600>;
+	high_temp_hysteresis = <1>;
+	gain_curr_10v2a = <300>;
+	gain_curr_10v2p25a = <500>;
+	init_delt_vset = <450>;
+	min_dc_bat_vol = <3550>;
+	vstep = <20>;
+	max_dc_bat_vol = <4360>;
+	max_current_for_none_standard_cable = <5000>;
+	volt_para =
+		"4150", "4900", "4300",
+		"4200", "4300", "3430",
+		"4380", "3430", "1000";
+	compensate_r = <20>;
+	cc_cable_detect_enable = <1>;
+	full_path_res_max = <500>;
+	scp_work_on_charger = <1>;
+	standard_cable_full_path_res_max = <500>;
+	first_cc_stage_timer_in_min = <10>;
+	stage_need_to_jump = "-1";
+	is_show_ico_first = <1>;
+	is_send_cable_type = <0>;
+	rt_test_para =
+		/* first:sc second:mainsc third:auxsc */
+		"1500", "105",
+		"1500", "105",
+		"1500", "105";
+	temp_para =
+		"-32767", "10", "0",
+		"10", "45", "5000",
+		"45", "32767", "0";
+	std_resist_para =
+		"0", "500", "5000",
+		"500", "700", "2000";
+	10v2p25a_cur_para =
+		"-32767", "5500",  "2000",
+		"5500",   "9000",  "2500",
+		"9000",   "10000", "2250",
+		"10000",  "10500", "2000",
+		"10500",  "32767", "1500";
+	status = "ok";
+};
+
+&bat_gm30 {
+	bat_para =
+		"BXC_VDG", "120000", "230000",
+		"CCY_ZGA", "250000", "350000";
+	ntc_compensation_is = <1>;
+	ntc_temp_compensation_para =
+		"6000", "50",
+		"5000", "50",
+		"4000", "40",
+		"3000", "30",
+		"2000", "5";
+
+	min_fcc = <3500000>;
+	max_fcc = <5000000>;
+	dlpt_optimization;
+	MULTI_BATTERY = <0>;
+	g_FG_PSEUDO100_T0 = <(97)>;
+	g_FG_PSEUDO100_T1 = <(97)>;
+	g_FG_PSEUDO100_T2 = <(97)>;
+	g_FG_PSEUDO100_T3 = <(97)>;
+	g_FG_PSEUDO100_T4 = <(97)>;
+	CAR_TUNE_VALUE = <(100)>;
+	#include "BXC_VDG_4v4_4900mah_ext.dtsi"
+	#include "CCY_ZGA_4v4_4900mah_ext.dtsi"
+};
+
+&usb_c_pinctrl {
+	status = "disabled";
+};
+
+&mt6360_pmu {
+	mt6360,intr_gpio_num = <4>; /* direct defined GPIO num */
+	mt6360,intr_gpio = <&pio 4 0x0>;
+	chg {
+		ircmp_resistor = <25000>;
+		ieoc = <200000>;
+	};
+};
+
+&mt6360_pmic {
+	pwr_off_seq = [04 00 00 02];
+};
+
+&mt6360_typec {
+	mt6360pd,intr_gpio_num = <5>; /* direct defined GPIO num */
+	mt6360pd,intr_gpio = <&pio 5 0x0>;
+};
+
+&pio {
+	mt6360_pd_eint_init: pd_eint_init {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>,<PINMUX_GPIO4__FUNC_GPIO4>;
+			slew-rate = <0>;
+			input-enable;
+			bias-pull-up = <MTK_PUPD_SET_R1R0_10>;
+		};
+	};
+};
+
+&huawei_battery_temp {
+	status = "ok";
+};
+
+&mtk_battery_temp {
+	v_pullup = <2800>;
+	r_pullup = <22000>;
+	com_r_fg_value = <5>;
+	no_bat_temp_compensate = <0>;
+	com_fg_meter_resistance = <100>;
+	status = "ok";
+};
+
+&power_thermalzone {
+	status = "ok";
+};
+
+&usb_short_circuit_protect {
+	status = "ok";
+	uscp_threshold_tusb = <40>;
+	open_mosfet_temp = <19>;
+	close_mosfet_temp = <8>;
+	open_hiz_temp = <13>;
+	interval_switch_temp = <7>;
+	gpio_uscp = <&pio 121 0>;
+};
+
+&usb_phy_tuning {
+	h_u2_vrt_ref = <1>;
+	h_u2_term_ref = <1>;
+	h_u2_enhance = <2>;
+	d_u2_vrt_ref = <6>;
+	d_u2_term_ref = <6>;
+	d_u2_enhance = <2>;
+	status = "ok";
+};
+
+&battery_model {
+	bat_id_table =
+		"BXC_VDG", "120000", "230000","CG",
+		"CCY_ZGA", "250000", "350000","YA";
+	design_fcc = <5000>;
+	id_adc_channel = <1001>;
+	status = "ok";
+};
+
+&huawei_batt_soh {
+	compatible = "huawei,battery-soh";
+	basp = <1>;
+	ndc_vterm_step = <10>;
+	status = "ok";
+};

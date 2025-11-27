@@ -1,0 +1,8 @@
+/* 0x7c is virtual address, the actual address is 0x34 */
+&i2c6 {
+    fs18xx_smartpa@7c {
+        compatible = "foursemi,fs18xx";
+        reg = <0x7c>;
+        status = "okay";
+    };
+};

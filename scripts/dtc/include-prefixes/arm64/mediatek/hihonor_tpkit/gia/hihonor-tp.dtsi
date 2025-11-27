@@ -1,0 +1,198 @@
+&pio {
+	ctp_pins_default: eint0default {
+	};
+	ctp_pins_eint_as_int: eint@0 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO14__FUNC_GPIO14>;
+			slew-rate = <0>;
+			bias-disable;
+		};
+	};
+	ctp_pins_eint_output0: eintoutput0 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO14__FUNC_GPIO14>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	ctp_pins_eint_output1: eintoutput1 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO14__FUNC_GPIO14>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	ctp_pins_rst_output0: rstoutput0 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO15__FUNC_GPIO15>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	ctp_pins_rst_output1: rstoutput1 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO15__FUNC_GPIO15>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	ctp_pins_cs_output0: csoutput0 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO123__FUNC_SPI0_CSB>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	ctp_pins_cs_output1: csoutput1 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO123__FUNC_SPI0_CSB>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	ctp_pins_spi_status: spistatus {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO122__FUNC_SPI0_CLK>,
+				 <PINMUX_GPIO123__FUNC_SPI0_CSB>,
+				 <PINMUX_GPIO125__FUNC_SPI0_MO>,
+				 <PINMUX_GPIO124__FUNC_SPI0_MI>;
+			drive-strength = <3>;
+		};
+	};
+};
+
+&spi0 {
+	status = "ok";
+	mediatek,kthread-rt = <1>;
+	huawei_thp: huawei_thp@10 {
+		compatible = "huawei,thp";
+		/* SPI Config */
+		spi-max-frequency = <10000000>;
+		spi-bus-id = <0>;
+		spi-mode = <0>;
+		reg = <0>;
+		spi_sync_cs_hi_delay_ns = <200>;
+		spi_sync_cs_low_delay_ns = <10>;
+		/* Timing */
+		boot_reset_hi_delay_ms = <1>;
+		boot_reset_low_delay_ms = <0>;
+		boot_reset_after_delay_ms = <0>;
+		resume_reset_after_delay_ms = <10>;
+		suspend_reset_after_delay_ms = <0>;
+		use_mdelay = <1>;
+		/* GPIO Config */
+		irq_flag = <0x00000002>;
+		interrupt-parent = <&pio>;
+		interrupts = <14 IRQ_TYPE_LEVEL_LOW 0 0>;
+		thp-vcc-type = <1>; /* 0-unsued 1-ldo 2-gpio */
+		thp-vcc-supply = <&mt_pmic_vmc_ldo_reg>;
+		thp-vcc-value = <3300000>;
+		thp-iovdd-type = <2>;
+		thp-iovdd-gpio = <&pio 108 0>;
+		thp-iovdd-value = <1800000>;
+		/* PinCtrl Config */
+		support_pinctrl = <1>;
+		pinctrl-names = "default", "idle", "state_eint_as_int", "state_rst_output0",
+			"state_rst_output1", "state_cs_output0", "state_cs_output1", "state_spi_status";
+		pinctrl-0 = <&ctp_pins_rst_output1 &ctp_pins_cs_output1>;
+		pinctrl-1 = <&ctp_pins_rst_output0 &ctp_pins_cs_output0>;
+		pinctrl-2 = <&ctp_pins_eint_as_int>;
+		pinctrl-3 = <&ctp_pins_rst_output0>;
+		pinctrl-4 = <&ctp_pins_rst_output1>;
+		pinctrl-5 = <&ctp_pins_cs_output0>;
+		pinctrl-6 = <&ctp_pins_cs_output1>;
+		pinctrl-7 = <&ctp_pins_spi_status>;
+		/* Feature Config */
+		pt_station_test = <1>;
+		project_in_tp = <1>;
+		self_control_power = <1>;
+		hide_product_info_en = <1>;
+		change_spi_driving_force = <1>;
+		support_gesture_mode = <1>;
+		use_ap_gesture = <1>;
+		support_fingerprint_switch = <1>;
+		aod_display_support = <1>;
+		use_aod_power_ctrl_notify = <1>;
+		wait_afe_screen_on_support = <1>;
+		early_suspend_delay_ms = <200>;
+		fast_booting_solution = <1>;
+		support_control_cs_off = <1>;
+		support_vendor_ic_type = <1>;
+		supported_charger = <1>;
+		need_notify_to_roi_algo = <1>;
+		use_thp_queue = <1>;
+		support_b_protocol = <0>;
+		support_dynamic_resolution = <1>;
+		res_scale = <8>;
+
+		thp_input_dev {
+			compatible = "huawei,thp_input";
+			abs_max_x = <1080>;
+			abs_max_y = <2400>;
+		};
+		nova {
+			use_default_configuration = <1>;
+			spi_sync_cs_hi_delay_ns = <200>;
+			spi_sync_cs_low_delay_ns = <200>;
+			change_spi_driving_force = <1>;
+			support_vendor_ic_type = <1>;
+		};
+		synaptics_thp {
+			support_vendor_ic_type = <1>;
+			need_enable_irq_wake = <1>;
+			spi_sync_cs_hi_delay_ns = <20>;
+			spi_sync_cs_low_delay_ns = <20>;
+			boot_vcc_on_after_delay_ms = <5>;
+			boot_reset_hi_delay_ms = <50>;
+			spi-mode = <0>;
+			suspend_delayms_early_to_before = <150>;
+			suspend_delayms_before_to_later = <15>;
+			resume_delayms_early_to_later = <60>;
+			/* IRQF_TRIGGER_LOW 0x00000008 */
+			irq_flag = <0x00000008>;
+			need_huge_memory_in_spi = <1>;
+			support_get_frame_read_once = <1>;
+			get_frame_size_max = <1400>;
+			send_one_cmd_for_ap = <1>;
+			change_spi_driving_force = <1>;
+		};
+		goodix_thp {
+			support_vendor_ic_type = <4>;
+			need_enable_irq_wake = <1>;
+			spi_sync_cs_hi_delay_ns = <100>;
+			spi_sync_cs_low_delay_ns = <100>;
+			boot_reset_hi_delay_ms = <1>;
+			boot_reset_low_delay_ms = <1>;
+			boot_reset_after_delay_ms = <100>;
+			resume_reset_after_delay_ms = <10>;
+			spi-mode = <0>;
+			gesture_mode_double_tap = <1>;
+			suspend_delayms_early_to_before = <150>;
+			suspend_delayms_before_to_later = <15>;
+			resume_delayms_early_to_later = <50>;
+			change_spi_driving_force = <1>;
+		};
+		focal {
+			use_default_configuration = <1>;
+			boot_reset_hi_delay_ms = <0>;
+			boot_reset_low_delay_ms = <5>;
+			spi_sync_cs_hi_delay_ns = <200>;
+			spi_sync_cs_low_delay_ns = <1000>;
+			support_vendor_ic_type = <1>;
+			change_spi_driving_force = <1>;
+			reset_status_in_suspend_mode = <0>;
+			lcd_need_get_afe_status = <0>;
+		};
+		ssl {
+			use_default_configuration = <1>;
+			boot_reset_low_delay_ms = <5>;
+			boot_reset_hi_delay_ms = <5>;
+		};
+		ili {
+			use_default_configuration = <1>;
+			boot_reset_low_delay_ms = <5>;
+			boot_reset_hi_delay_ms = <5>;
+		};
+	};
+};

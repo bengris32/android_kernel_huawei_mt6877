@@ -1,0 +1,21 @@
+/dts-v1/;
+/plugin/;
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/pinctrl/mt6768-pinfunc.h>
+
+#include "mediatek/hihonor_mt6768_any_lx3_va/hihonor.dtsi"
+
+&rootparam {
+	mtk,boardid = <4 4 9 7>;
+	mtk,board_name = "ANY_LX3_VA";
+	mtk,product_name = "ANY-LX3";
+	hardware_version = "HL2ANYTM";
+};
+
+&antenna_boardid_detect {
+	expect_value = <2000>;
+};
+
+#include <hihonor_mt6768_any/cust.dtsi>
+/*End of this file, DO NOT ADD ANYTHING HERE*/

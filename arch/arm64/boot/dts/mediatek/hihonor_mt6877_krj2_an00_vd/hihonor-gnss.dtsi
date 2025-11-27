@@ -1,0 +1,6 @@
+
+&mt_pmic_vfe28_ldo_reg {
+    regulator-boot-on;
+    regulator-always-on;
+};
+

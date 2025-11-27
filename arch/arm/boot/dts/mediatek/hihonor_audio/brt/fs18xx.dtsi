@@ -1,0 +1,8 @@
+/* 0x74 is virtual address, the actual address is 0x34 */
+&i2c7 {
+    fs18xx_smartpa@74 {
+        compatible = "foursemi,fs18xx";
+        reg = <0x74>;
+        status = "okay";
+    };
+};

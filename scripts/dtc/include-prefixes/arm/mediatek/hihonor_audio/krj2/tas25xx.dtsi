@@ -1,0 +1,13 @@
+&i2c6 {
+    tas25xx:tas25xx@4c {
+        compatible = "ti,tas25xx";
+        reg = <0x4c>;
+        ti,topleft-channel = <0x4e>;
+        ti,topright-channel = <0x4f>;
+        ti,bottomleft-channel = <0x4d>;
+        ti,bottomright-channel = <0x4c>;
+        ti,reset-gpio=<&pio 110 0>;
+        ti,i2c-spi-gpio=<&pio 154 0>;
+        status = "ok";
+    };
+};

@@ -1,0 +1,19 @@
+&i2c6 {
+    aw882xx_smartpa@34 {
+        compatible = "awinic,aw882xx_smartpa_r";
+        reg = <0x34>;
+        reset-gpio = <&pio 110 0>;
+        irq-gpio = <&pio 13 0>;
+        sound-channel = "right";
+        status = "okay";
+    };
+
+    aw882xx_smartpa@36 {
+        compatible = "awinic,aw882xx_smartpa_l";
+        reg = <0x36>;
+        reset-gpio = <&pio 111 0>;
+        irq-gpio = <&pio 22 0>;
+        sound-channel = "left";
+        status = "okay";
+    };
+};

@@ -1,0 +1,20 @@
+&huawei_sensor_info {
+        compatible = "huawei,huawei_sensor_info";
+        product_number = <21>;
+        status = "okay";
+        bmi2xy_direction = <3>;
+        icm4n607_direction = <0>;
+        gyro_calibrate_timeout = <5000>;
+};
+&i2c3 {
+    sar@20 {
+            status = "okay";
+            compatible = "abov,abov_sar";
+            reg = <0x20>;
+            sar_int = <&pio 20 0x04>;
+            cap_vdd-supply = <&mt_pmic_vcn18_ldo_reg>;
+            reg_array_len = <0x02>;
+            reg_array_val = <0x07 0x00 0xfb 0x01>;
+            label = "AbovCapSense";
+        };
+};

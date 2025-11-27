@@ -1,0 +1,8 @@
+&mt6360_ldo {
+	sdcard_det_en = <1>; /*1 means this pin is enabled*/
+	sdcard_hlact = <0>; /*0 means low level is SD pull out*/
+};
+
+&msdc1 {
+	status = "okay";
+};
